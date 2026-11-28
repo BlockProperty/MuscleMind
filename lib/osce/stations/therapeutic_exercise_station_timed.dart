@@ -272,6 +272,7 @@ class _TherapeuticExerciseStationTimedState extends State<TherapeuticExerciseSta
       score: rubric.calculateScore(),
       total: rubric.totalPoints,
       domains: rubric.buildDomainScores(),
+      domainMaximums: rubric.rubric.domainMaximums,
       feedback: rubric.buildFeedback(),
       completedAt: DateTime.now(),
     );
