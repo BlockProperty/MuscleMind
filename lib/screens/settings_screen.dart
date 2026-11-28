@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/foundation.dart';
+import '../core/subscription_guard.dart';
 import 'package:package_info_plus/package_info_plus.dart';
 import 'package:share_plus/share_plus.dart';
 import 'package:url_launcher/url_launcher.dart';
@@ -228,6 +230,20 @@ We welcome bug reports, feature suggestions, and subscription inquiries.
                       onTap: _restorePurchase,
                     ),
                     const SizedBox(height: 24),
+                    if (kDebugMode) ...[
+                      const _SectionTitle('Developer Testing'),
+                      _SettingsCard(
+                        title: SubscriptionGuard.devForceUnlock
+                            ? 'Debug Premium Unlock: ON'
+                            : 'Debug Premium Unlock: OFF',
+                        icon: Icons.developer_mode,
+                        onTap: () async {
+                          await SubscriptionGuard.toggleDevUnlock();
+                          if (mounted) setState(() {});
+                        },
+                      ),
+                      const SizedBox(height: 24),
+                    ],
                     const _SectionTitle('App'),
                     _SettingsCard(
                       title: 'App Version',
