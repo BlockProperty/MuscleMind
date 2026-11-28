@@ -17,6 +17,14 @@ class OsceRubric {
     required this.items,
   });
 
+  Map<String, int> get domainMaximums {
+    final out = <String, int>{};
+    for (final item in items) {
+      out[item.section] = (out[item.section] ?? 0) + item.points;
+    }
+    return out;
+  }
+
   int get maxScore => items.fold(0, (sum, i) => sum + i.points);
 }
 
@@ -72,6 +80,7 @@ class OsceResult {
 
   final Map<String, int> domains;
   final List<String> feedback;
+  final Map<String, int> domainMaximums;
 
   final DateTime completedAt;
 
@@ -82,6 +91,7 @@ class OsceResult {
     required this.total,
     required this.domains,
     required this.feedback,
+    this.domainMaximums = const {},
     required this.completedAt,
   });
 
@@ -95,6 +105,7 @@ class OsceResult {
         'score': score,
         'total': total,
         'domains': domains,
+        'domainMaximums': domainMaximums,
         'feedback': feedback,
         'completedAt': completedAt.toIso8601String(),
       };
@@ -106,6 +117,7 @@ class OsceResult {
       score: _asInt(json['score'], fallback: 0),
       total: _asInt(json['total'], fallback: 0),
       domains: _readIntMap(json['domains']),
+      domainMaximums: _readIntMap(json['domainMaximums']),
       feedback: _readStringList(json['feedback']),
       completedAt:
           DateTime.tryParse(json['completedAt'] ?? '') ?? DateTime.now(),
