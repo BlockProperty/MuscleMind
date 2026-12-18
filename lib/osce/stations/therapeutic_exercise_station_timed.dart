@@ -172,9 +172,9 @@ class _TherapeuticExerciseStationTimedState extends State<TherapeuticExerciseSta
     _lessonTitle = lessonTitle.isEmpty ? widget.lessonId : lessonTitle;
     _stem = stem.isEmpty ? 'No station prompt found for this lesson.' : stem;
     _tasks = tasks;
-    doorSeconds = (readTime ?? 120) <= 0 ? 120 : readTime!;
-    stationSeconds = (stationTime ?? 600) <= 0 ? 600 : stationTime!;
-    final warning = warningTime ?? 180;
+    doorSeconds = readTime <= 0 ? 120 : readTime;
+    stationSeconds = stationTime <= 0 ? 600 : stationTime;
+    final warning = warningTime;
     warningAt = warning <= 0 || warning >= stationSeconds ? math.min(180, math.max(30, stationSeconds ~/ 3)) : warning;
   }
 

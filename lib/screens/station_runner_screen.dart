@@ -184,7 +184,7 @@ class _StationRunnerScreenState extends State<StationRunnerScreen> {
         decoration: BoxDecoration(
           color: LuxTheme.panel,
           borderRadius: const BorderRadius.vertical(top: Radius.circular(24)),
-          border: Border.all(color: _blue.withOpacity(0.22)),
+          border: Border.all(color: _blue.withValues(alpha: 0.22)),
         ),
         child: SafeArea(
           top: false,
@@ -199,7 +199,7 @@ class _StationRunnerScreenState extends State<StationRunnerScreen> {
                     width: 44,
                     height: 4,
                     decoration: BoxDecoration(
-                      color: Colors.white.withOpacity(0.18),
+                      color: Colors.white.withValues(alpha: 0.18),
                       borderRadius: BorderRadius.circular(999),
                     ),
                   ),
@@ -221,7 +221,7 @@ class _StationRunnerScreenState extends State<StationRunnerScreen> {
                           ? '(No stem available.)'
                           : widget.stem,
                       style: TextStyle(
-                        color: Colors.white.withOpacity(0.82),
+                        color: Colors.white.withValues(alpha: 0.82),
                         height: 1.5,
                         fontSize: 14,
                       ),
@@ -267,10 +267,10 @@ class _StationRunnerScreenState extends State<StationRunnerScreen> {
                 decoration: BoxDecoration(
                   color: LuxTheme.panel,
                   borderRadius: BorderRadius.circular(14),
-                  border: Border.all(color: _timerColor().withOpacity(0.65)),
+                  border: Border.all(color: _timerColor().withValues(alpha: 0.65)),
                   boxShadow: [
                     BoxShadow(
-                      color: _timerColor().withOpacity(0.16),
+                      color: _timerColor().withValues(alpha: 0.16),
                       blurRadius: 14,
                       spreadRadius: 0.5,
                     ),
@@ -301,10 +301,10 @@ class _StationRunnerScreenState extends State<StationRunnerScreen> {
                   decoration: BoxDecoration(
                     color: LuxTheme.panel,
                     borderRadius: BorderRadius.circular(20),
-                    border: Border.all(color: _blue.withOpacity(0.28)),
+                    border: Border.all(color: _blue.withValues(alpha: 0.28)),
                     boxShadow: [
                       BoxShadow(
-                        color: _blue.withOpacity(0.08),
+                        color: _blue.withValues(alpha: 0.08),
                         blurRadius: 18,
                         offset: const Offset(0, 8),
                       ),
@@ -342,7 +342,7 @@ class _StationRunnerScreenState extends State<StationRunnerScreen> {
                         child: LinearProgressIndicator(
                           value: completion,
                           minHeight: 8,
-                          backgroundColor: Colors.white.withOpacity(0.08),
+                          backgroundColor: Colors.white.withValues(alpha: 0.08),
                           valueColor:
                               const AlwaysStoppedAnimation<Color>(_blue),
                         ),
@@ -351,7 +351,7 @@ class _StationRunnerScreenState extends State<StationRunnerScreen> {
                       Text(
                         'Completed: ${_done.length}/${_tasks.length}',
                         style: TextStyle(
-                          color: Colors.white.withOpacity(0.68),
+                          color: Colors.white.withValues(alpha: 0.68),
                           fontSize: 12.5,
                           fontWeight: FontWeight.w600,
                         ),
@@ -371,14 +371,14 @@ class _StationRunnerScreenState extends State<StationRunnerScreen> {
                               color: LuxTheme.panel,
                               borderRadius: BorderRadius.circular(20),
                               border: Border.all(
-                                color: _blue.withOpacity(0.22),
+                                color: _blue.withValues(alpha: 0.22),
                               ),
                             ),
                             child: Text(
                               'No tasks available for this station lesson.',
                               textAlign: TextAlign.center,
                               style: TextStyle(
-                                color: Colors.white.withOpacity(0.74),
+                                color: Colors.white.withValues(alpha: 0.74),
                                 height: 1.45,
                               ),
                             ),
@@ -406,7 +406,7 @@ class _StationRunnerScreenState extends State<StationRunnerScreen> {
                                   Text(
                                     entry.key.toUpperCase(),
                                     style: TextStyle(
-                                      color: _blue.withOpacity(0.74),
+                                      color: _blue.withValues(alpha: 0.74),
                                       fontWeight: FontWeight.w800,
                                       letterSpacing: 0.7,
                                     ),
@@ -432,14 +432,14 @@ class _StationRunnerScreenState extends State<StationRunnerScreen> {
                                             border: Border.all(
                                               color: done
                                                   ? _blue
-                                                  : _blue.withOpacity(0.30),
+                                                  : _blue.withValues(alpha: 0.30),
                                               width: done ? 1.4 : 1.0,
                                             ),
                                             boxShadow: done
                                                 ? [
                                                     BoxShadow(
                                                       color: _blue
-                                                          .withOpacity(0.18),
+                                                          .withValues(alpha: 0.18),
                                                       blurRadius: 12,
                                                       spreadRadius: 0.5,
                                                     ),
@@ -465,7 +465,7 @@ class _StationRunnerScreenState extends State<StationRunnerScreen> {
                                                     color: done
                                                         ? Colors.white
                                                         : Colors.white
-                                                            .withOpacity(0.82),
+                                                            .withValues(alpha: 0.82),
                                                     height: 1.4,
                                                     fontSize: 14.5,
                                                     fontWeight: done

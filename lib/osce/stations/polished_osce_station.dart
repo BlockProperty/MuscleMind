@@ -107,9 +107,9 @@ class _PolishedOsceStationState extends State<PolishedOsceStation> with TickerPr
     if (lessonTitle.isEmpty) lessonTitle = widget.lessonId;
     if (stem.isEmpty) throw Exception('Missing station prompt for ${widget.lessonId}.');
     _stationTitle = stationTitle; _lessonTitle = lessonTitle; _stem = stem; _tasks = tasks;
-    doorSeconds = (readTime ?? 120).clamp(30, 600);
-    stationSeconds = (stationTime ?? 600).clamp(60, 3600);
-    final warning = warningTime ?? 180;
+    doorSeconds = readTime.clamp(30, 600);
+    stationSeconds = stationTime.clamp(60, 3600);
+    final warning = warningTime;
     warningAt = warning <= 0 || warning >= stationSeconds ? math.min(180, math.max(30, stationSeconds ~/ 3)) : warning;
   }
 
@@ -121,8 +121,15 @@ class _PolishedOsceStationState extends State<PolishedOsceStation> with TickerPr
     if (raw is List) {
       final out = <Map<String, String>>[];
       for (final value in raw) {
-        if (value is String && value.trim().isNotEmpty) out.add({'id': 'task_${out.length + 1}', 'label': value.trim(), 'section': 'Tasks'});
-        else if (value is Map) { final map = Map<String, dynamic>.from(value); final label = (map['label'] ?? map['task'] ?? map['text'] ?? map['name'] ?? '').toString().trim(); if (label.isNotEmpty) out.add({'id': (map['id'] ?? 'task_${out.length + 1}').toString(), 'label': label, 'section': (map['section'] ?? 'Tasks').toString()}); }
+        if (value is String && value.trim().isNotEmpty) {
+          out.add({'id': 'task_${out.length + 1}', 'label': value.trim(), 'section': 'Tasks'});
+        } else if (value is Map) {
+          final map = Map<String, dynamic>.from(value);
+          final label = (map['label'] ?? map['task'] ?? map['text'] ?? map['name'] ?? '').toString().trim();
+          if (label.isNotEmpty) {
+            out.add({'id': (map['id'] ?? 'task_${out.length + 1}').toString(), 'label': label, 'section': (map['section'] ?? 'Tasks').toString()});
+          }
+        }
       }
       return out;
     }
@@ -142,7 +149,13 @@ class _PolishedOsceStationState extends State<PolishedOsceStation> with TickerPr
           return;
         }
         timer.cancel();
-        if (inDoorPhase) await _enterStation(); else { await Bell.playEndBell(); _flash(stronger: true); _finish(); }
+        if (inDoorPhase) {
+          await _enterStation();
+        } else {
+          await Bell.playEndBell();
+          _flash(stronger: true);
+          _finish();
+        }
       } finally { _tickBusy = false; }
     });
   }
@@ -164,7 +177,18 @@ class _PolishedOsceStationState extends State<PolishedOsceStation> with TickerPr
     if (_isLocked) return;
     setState(() => _isLocked = true); _timer?.cancel(); if (_pulse.isAnimating) _pulse.stop();
     final result = OsceResult(stationTitle: _stationTitle, lessonTitle: _lessonTitle, score: widget.rubric.calculateScore(), total: widget.rubric.totalPoints, domains: Map<String, int>.from(widget.rubric.buildDomainScores()), domainMaximums: Map<String, int>.from(widget.rubric.rubric.domainMaximums), feedback: List<String>.from(widget.rubric.buildFeedback()), completedAt: DateTime.now());
-    Future.delayed(const Duration(milliseconds: 200), () { if (!mounted) return; if (widget.examMode) Navigator.pop(context, result); else if (widget.onFinished != null) widget.onFinished!(result); else Navigator.pushReplacement(context, MaterialPageRoute(builder: (_) => OsceResultScreen(result: result))); });
+    Future.delayed(const Duration(milliseconds: 200), () {
+      if (!mounted) {
+        return;
+      }
+      if (widget.examMode) {
+        Navigator.pop(context, result);
+      } else if (widget.onFinished != null) {
+        widget.onFinished!(result);
+      } else {
+        Navigator.pushReplacement(context, MaterialPageRoute(builder: (_) => OsceResultScreen(result: result)));
+      }
+    });
   }
 
   void _flash({bool stronger = false}) { setState(() => _flashOpacity = stronger ? .32 : .18); Future.delayed(const Duration(milliseconds: 140), () { if (mounted) setState(() => _flashOpacity = 0); }); }

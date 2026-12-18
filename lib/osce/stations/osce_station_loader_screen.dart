@@ -259,7 +259,7 @@ class _LoaderUI extends StatelessWidget {
                 shape: BoxShape.circle,
                 boxShadow: [
                   BoxShadow(
-                    color: _blue.withOpacity(0.35),
+                    color: _blue.withValues(alpha: 0.35),
                     blurRadius: 40,
                     spreadRadius: 10,
                   ),
@@ -285,7 +285,7 @@ class _LoaderUI extends StatelessWidget {
             Text(
               'Preparing simulation...',
               style: TextStyle(
-                color: Colors.white.withOpacity(0.65),
+                color: Colors.white.withValues(alpha: 0.65),
               ),
             ),
             const SizedBox(height: 30),

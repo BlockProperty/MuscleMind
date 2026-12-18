@@ -264,10 +264,10 @@ class _PaywallScreenState extends State<PaywallScreen> {
                 decoration: BoxDecoration(
                   color: LuxTheme.panel,
                   borderRadius: BorderRadius.circular(24),
-                  border: Border.all(color: _blue.withOpacity(0.30)),
+                  border: Border.all(color: _blue.withValues(alpha: 0.30)),
                   boxShadow: [
                     BoxShadow(
-                      color: _blue.withOpacity(0.08),
+                      color: _blue.withValues(alpha: 0.08),
                       blurRadius: 20,
                       spreadRadius: 1,
                       offset: const Offset(0, 10),
@@ -282,7 +282,7 @@ class _PaywallScreenState extends State<PaywallScreen> {
                         shape: BoxShape.circle,
                         boxShadow: [
                           BoxShadow(
-                            color: _blue.withOpacity(0.22),
+                            color: _blue.withValues(alpha: 0.22),
                             blurRadius: 30,
                             spreadRadius: 6,
                           ),
@@ -311,7 +311,7 @@ class _PaywallScreenState extends State<PaywallScreen> {
                       'Get full access to all MCQ lessons, all OSCE stations, full exam mode, and advanced review tools.',
                       textAlign: TextAlign.center,
                       style: TextStyle(
-                        color: Colors.white.withOpacity(0.78),
+                        color: Colors.white.withValues(alpha: 0.78),
                         height: 1.4,
                       ),
                     ),
@@ -329,7 +329,7 @@ class _PaywallScreenState extends State<PaywallScreen> {
               Text(
                 'Choose your plan',
                 style: TextStyle(
-                  color: Colors.white.withOpacity(0.96),
+                  color: Colors.white.withValues(alpha: 0.96),
                   fontSize: 20,
                   fontWeight: FontWeight.w800,
                 ),
@@ -369,7 +369,7 @@ class _PaywallScreenState extends State<PaywallScreen> {
                 decoration: BoxDecoration(
                   color: LuxTheme.panel,
                   borderRadius: BorderRadius.circular(20),
-                  border: Border.all(color: _blue.withOpacity(0.25)),
+                  border: Border.all(color: _blue.withValues(alpha: 0.25)),
                 ),
                 child: Column(
                   children: [
@@ -394,7 +394,7 @@ class _PaywallScreenState extends State<PaywallScreen> {
                       _subtitleForPlan(_selectedPlan),
                       textAlign: TextAlign.center,
                       style: TextStyle(
-                        color: Colors.white.withOpacity(0.68),
+                        color: Colors.white.withValues(alpha: 0.68),
                       ),
                     ),
 
@@ -436,7 +436,7 @@ class _PaywallScreenState extends State<PaywallScreen> {
                         'Tip: billing plans usually load only when the subscription and all base plans are active in Play Console and the app is installed from your Play testing or production link.',
                         textAlign: TextAlign.center,
                         style: TextStyle(
-                          color: Colors.white.withOpacity(0.58),
+                          color: Colors.white.withValues(alpha: 0.58),
                           fontSize: 12,
                           height: 1.4,
                         ),
@@ -452,7 +452,7 @@ class _PaywallScreenState extends State<PaywallScreen> {
                 'Subscriptions renew automatically unless cancelled before the end of the billing period.',
                 textAlign: TextAlign.center,
                 style: TextStyle(
-                  color: Colors.white.withOpacity(0.58),
+                  color: Colors.white.withValues(alpha: 0.58),
                   fontSize: 12,
                   height: 1.45,
                 ),
@@ -472,7 +472,7 @@ class _PaywallScreenState extends State<PaywallScreen> {
                   Text(
                     '•',
                     style: TextStyle(
-                      color: Colors.white.withOpacity(0.45),
+                      color: Colors.white.withValues(alpha: 0.45),
                     ),
                   ),
                   TextButton(
@@ -497,7 +497,7 @@ class _PaywallScreenState extends State<PaywallScreen> {
         decoration: BoxDecoration(
           color: LuxTheme.panel,
           borderRadius: BorderRadius.circular(18),
-          border: Border.all(color: _blue.withOpacity(0.22)),
+          border: Border.all(color: _blue.withValues(alpha: 0.22)),
         ),
         child: Row(
           children: [
@@ -536,16 +536,16 @@ class _PaywallScreenState extends State<PaywallScreen> {
           duration: const Duration(milliseconds: 180),
           padding: const EdgeInsets.all(16),
           decoration: BoxDecoration(
-            color: selected ? _blue.withOpacity(0.10) : LuxTheme.panel,
+            color: selected ? _blue.withValues(alpha: 0.10) : LuxTheme.panel,
             borderRadius: BorderRadius.circular(18),
             border: Border.all(
-              color: selected ? _blue : _blue.withOpacity(0.22),
+              color: selected ? _blue : _blue.withValues(alpha: 0.22),
               width: selected ? 1.6 : 1.0,
             ),
             boxShadow: selected
                 ? [
                     BoxShadow(
-                      color: _blue.withOpacity(0.10),
+                      color: _blue.withValues(alpha: 0.10),
                       blurRadius: 14,
                       spreadRadius: 1,
                     ),
@@ -584,10 +584,10 @@ class _PaywallScreenState extends State<PaywallScreen> {
                               vertical: 4,
                             ),
                             decoration: BoxDecoration(
-                              color: _blue.withOpacity(0.14),
+                              color: _blue.withValues(alpha: 0.14),
                               borderRadius: BorderRadius.circular(999),
                               border: Border.all(
-                                color: _blue.withOpacity(0.35),
+                                color: _blue.withValues(alpha: 0.35),
                               ),
                             ),
                             child: Text(
@@ -607,7 +607,7 @@ class _PaywallScreenState extends State<PaywallScreen> {
                     Text(
                       _subtitleForPlan(plan),
                       style: TextStyle(
-                        color: Colors.white.withOpacity(0.65),
+                        color: Colors.white.withValues(alpha: 0.65),
                         fontSize: 13,
                       ),
                     ),
@@ -631,7 +631,7 @@ class _PaywallScreenState extends State<PaywallScreen> {
                   Text(
                     period,
                     style: TextStyle(
-                      color: Colors.white.withOpacity(0.62),
+                      color: Colors.white.withValues(alpha: 0.62),
                       fontSize: 12,
                     ),
                   ),

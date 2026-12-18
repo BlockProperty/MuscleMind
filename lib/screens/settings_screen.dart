@@ -17,8 +17,6 @@ class SettingsScreen extends StatefulWidget {
 }
 
 class _SettingsScreenState extends State<SettingsScreen> {
-  static const Color _blue = Color(0xFF39C2FF);
-
   static const String _privacyUrl =
       'https://sites.google.com/view/musclemind-app/privacy-policy';
 
@@ -276,7 +274,7 @@ class _SectionTitle extends StatelessWidget {
       child: Text(
         title,
         style: TextStyle(
-          color: Colors.white.withOpacity(0.6),
+          color: Colors.white.withValues(alpha: 0.6),
           fontSize: 12,
           fontWeight: FontWeight.w700,
           letterSpacing: 1.2,
@@ -309,12 +307,12 @@ class _SettingsCard extends StatelessWidget {
         child: Container(
           padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 18),
           decoration: BoxDecoration(
-            color: LuxTheme.panel.withOpacity(0.96),
+            color: LuxTheme.panel.withValues(alpha: 0.96),
             borderRadius: BorderRadius.circular(24),
-            border: Border.all(color: _blue.withOpacity(0.55)),
+            border: Border.all(color: _blue.withValues(alpha: 0.55)),
             boxShadow: [
               BoxShadow(
-                color: _blue.withOpacity(0.10),
+                color: _blue.withValues(alpha: 0.10),
                 blurRadius: 18,
                 spreadRadius: 1,
                 offset: const Offset(0, 8),
@@ -390,16 +388,16 @@ class _InfoPage extends StatelessWidget {
                     Container(
                       padding: const EdgeInsets.all(20),
                       decoration: BoxDecoration(
-                        color: LuxTheme.panel.withOpacity(0.96),
+                        color: LuxTheme.panel.withValues(alpha: 0.96),
                         borderRadius: BorderRadius.circular(24),
                         border: Border.all(
-                          color: const Color(0xFF39C2FF).withOpacity(0.45),
+                          color: const Color(0xFF39C2FF).withValues(alpha: 0.45),
                         ),
                       ),
                       child: Text(
                         content,
                         style: TextStyle(
-                          color: Colors.white.withOpacity(0.84),
+                          color: Colors.white.withValues(alpha: 0.84),
                           fontSize: 14,
                           height: 1.6,
                         ),

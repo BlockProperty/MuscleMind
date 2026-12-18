@@ -88,7 +88,7 @@ class _AnimatedSplashScreenState extends State<AnimatedSplashScreen>
                           shape: BoxShape.circle,
                           boxShadow: [
                             BoxShadow(
-                              color: _blue.withOpacity(0.22),
+                              color: _blue.withValues(alpha: 0.22),
                               blurRadius: 35,
                               spreadRadius: 8,
                             ),
@@ -112,7 +112,7 @@ class _AnimatedSplashScreenState extends State<AnimatedSplashScreen>
                           letterSpacing: 2,
                           shadows: [
                             Shadow(
-                              color: _blue.withOpacity(0.35),
+                              color: _blue.withValues(alpha: 0.35),
                               blurRadius: 18,
                             ),
                           ],
@@ -123,7 +123,7 @@ class _AnimatedSplashScreenState extends State<AnimatedSplashScreen>
                         'Luxury learning. Real exam pressure.',
                         textAlign: TextAlign.center,
                         style: TextStyle(
-                          color: Colors.white.withOpacity(0.70),
+                          color: Colors.white.withValues(alpha: 0.70),
                           fontSize: 13,
                           height: 1.35,
                           letterSpacing: 0.5,

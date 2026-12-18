@@ -29,7 +29,7 @@ class DisclaimerScreen extends StatelessWidget {
                   decoration: BoxDecoration(
                     color: LuxTheme.panel,
                     borderRadius: BorderRadius.circular(24),
-                    border: Border.all(color: _blue.withOpacity(0.28)),
+                    border: Border.all(color: _blue.withValues(alpha: 0.28)),
                   ),
                   child: Column(
                     children: [
@@ -39,7 +39,7 @@ class DisclaimerScreen extends StatelessWidget {
                           shape: BoxShape.circle,
                           boxShadow: [
                             BoxShadow(
-                              color: _blue.withOpacity(0.18),
+                              color: _blue.withValues(alpha: 0.18),
                               blurRadius: 26,
                               spreadRadius: 4,
                             ),
@@ -67,7 +67,7 @@ class DisclaimerScreen extends StatelessWidget {
                         'Please review the following important information about how MuscleMind should be used.',
                         textAlign: TextAlign.center,
                         style: TextStyle(
-                          color: Colors.white.withOpacity(0.74),
+                          color: Colors.white.withValues(alpha: 0.74),
                           height: 1.45,
                         ),
                       ),
@@ -80,7 +80,7 @@ class DisclaimerScreen extends StatelessWidget {
                   child: Text(
                     'MuscleMind is intended for educational and exam preparation purposes only.',
                     style: TextStyle(
-                      color: Colors.white.withOpacity(0.78),
+                      color: Colors.white.withValues(alpha: 0.78),
                       fontSize: 14,
                       height: 1.55,
                     ),
@@ -92,7 +92,7 @@ class DisclaimerScreen extends StatelessWidget {
                   child: Text(
                     'This application does not provide medical advice, diagnosis, or treatment.',
                     style: TextStyle(
-                      color: Colors.white.withOpacity(0.78),
+                      color: Colors.white.withValues(alpha: 0.78),
                       fontSize: 14,
                       height: 1.55,
                     ),
@@ -104,7 +104,7 @@ class DisclaimerScreen extends StatelessWidget {
                   child: Text(
                     'Users should consult a qualified healthcare professional for medical concerns.',
                     style: TextStyle(
-                      color: Colors.white.withOpacity(0.78),
+                      color: Colors.white.withValues(alpha: 0.78),
                       fontSize: 14,
                       height: 1.55,
                     ),
@@ -116,7 +116,7 @@ class DisclaimerScreen extends StatelessWidget {
                   child: Text(
                     'MuscleMind is not affiliated with any official licensing body.',
                     style: TextStyle(
-                      color: Colors.white.withOpacity(0.78),
+                      color: Colors.white.withValues(alpha: 0.78),
                       fontSize: 14,
                       height: 1.55,
                     ),
@@ -140,7 +140,7 @@ class DisclaimerScreen extends StatelessWidget {
       decoration: BoxDecoration(
         color: LuxTheme.panel,
         borderRadius: BorderRadius.circular(20),
-        border: Border.all(color: _blue.withOpacity(0.20)),
+        border: Border.all(color: _blue.withValues(alpha: 0.20)),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,

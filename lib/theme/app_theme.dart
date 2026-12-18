@@ -102,7 +102,7 @@ class AppTheme {
           elevation: 0,
           backgroundColor: primary,
           foregroundColor: Colors.white,
-          disabledBackgroundColor: primary.withOpacity(0.45),
+          disabledBackgroundColor: primary.withValues(alpha: 0.45),
           disabledForegroundColor: Colors.white70,
           padding: const EdgeInsets.symmetric(vertical: 16, horizontal: 14),
           shape: RoundedRectangleBorder(

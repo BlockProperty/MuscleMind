@@ -29,7 +29,7 @@ class AboutScreen extends StatelessWidget {
                   decoration: BoxDecoration(
                     color: LuxTheme.panel,
                     borderRadius: BorderRadius.circular(24),
-                    border: Border.all(color: _blue.withOpacity(0.28)),
+                    border: Border.all(color: _blue.withValues(alpha: 0.28)),
                   ),
                   child: Column(
                     children: [
@@ -39,7 +39,7 @@ class AboutScreen extends StatelessWidget {
                           shape: BoxShape.circle,
                           boxShadow: [
                             BoxShadow(
-                              color: _blue.withOpacity(0.18),
+                              color: _blue.withValues(alpha: 0.18),
                               blurRadius: 26,
                               spreadRadius: 4,
                             ),
@@ -68,7 +68,7 @@ class AboutScreen extends StatelessWidget {
                         'Built to support massage therapy learning, structured practice, and exam confidence.',
                         textAlign: TextAlign.center,
                         style: TextStyle(
-                          color: Colors.white.withOpacity(0.74),
+                          color: Colors.white.withValues(alpha: 0.74),
                           height: 1.45,
                         ),
                       ),
@@ -97,7 +97,7 @@ class AboutScreen extends StatelessWidget {
                   child: Text(
                     'MuscleMind is designed to help users strengthen knowledge retention, improve exam readiness, and build confidence through repeated practice.',
                     style: TextStyle(
-                      color: Colors.white.withOpacity(0.76),
+                      color: Colors.white.withValues(alpha: 0.76),
                       fontSize: 14,
                       height: 1.55,
                     ),
@@ -109,7 +109,7 @@ class AboutScreen extends StatelessWidget {
                   child: Text(
                     'MuscleMind is intended for educational and exam preparation purposes only. It is not a substitute for professional training, certification, or clinical judgment.',
                     style: TextStyle(
-                      color: Colors.white.withOpacity(0.76),
+                      color: Colors.white.withValues(alpha: 0.76),
                       fontSize: 14,
                       height: 1.55,
                     ),
@@ -133,7 +133,7 @@ class AboutScreen extends StatelessWidget {
       decoration: BoxDecoration(
         color: LuxTheme.panel,
         borderRadius: BorderRadius.circular(20),
-        border: Border.all(color: _blue.withOpacity(0.20)),
+        border: Border.all(color: _blue.withValues(alpha: 0.20)),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -180,7 +180,7 @@ class _BulletPoint extends StatelessWidget {
           child: Text(
             text,
             style: TextStyle(
-              color: Colors.white.withOpacity(0.78),
+              color: Colors.white.withValues(alpha: 0.78),
               fontSize: 14,
               height: 1.45,
             ),

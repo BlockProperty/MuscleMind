@@ -271,10 +271,10 @@ class _ExamRunnerScreenState extends State<ExamRunnerScreen> {
                     decoration: BoxDecoration(
                       color: LuxTheme.panel,
                       borderRadius: BorderRadius.circular(24),
-                      border: Border.all(color: _blue.withOpacity(0.30)),
+                      border: Border.all(color: _blue.withValues(alpha: 0.30)),
                       boxShadow: [
                         BoxShadow(
-                          color: _blue.withOpacity(0.10),
+                          color: _blue.withValues(alpha: 0.10),
                           blurRadius: 18,
                           spreadRadius: 1,
                           offset: const Offset(0, 10),
@@ -289,7 +289,7 @@ class _ExamRunnerScreenState extends State<ExamRunnerScreen> {
                             shape: BoxShape.circle,
                             boxShadow: [
                               BoxShadow(
-                                color: _blue.withOpacity(0.22),
+                                color: _blue.withValues(alpha: 0.22),
                                 blurRadius: 30,
                                 spreadRadius: 6,
                               ),
@@ -318,7 +318,7 @@ class _ExamRunnerScreenState extends State<ExamRunnerScreen> {
                           'Run all stations in sequence using randomly selected lessons, then review your full exam performance at the end.',
                           textAlign: TextAlign.center,
                           style: TextStyle(
-                            color: Colors.white.withOpacity(0.72),
+                            color: Colors.white.withValues(alpha: 0.72),
                             height: 1.4,
                           ),
                         ),
@@ -329,9 +329,9 @@ class _ExamRunnerScreenState extends State<ExamRunnerScreen> {
                             vertical: 12,
                           ),
                           decoration: BoxDecoration(
-                            color: Colors.black.withOpacity(0.18),
+                            color: Colors.black.withValues(alpha: 0.18),
                             borderRadius: BorderRadius.circular(16),
-                            border: Border.all(color: _blue.withOpacity(0.24)),
+                            border: Border.all(color: _blue.withValues(alpha: 0.24)),
                           ),
                           child: Row(
                             children: [
@@ -354,7 +354,7 @@ class _ExamRunnerScreenState extends State<ExamRunnerScreen> {
                     ),
                   ),
                   const SizedBox(height: 22),
-                  Divider(color: _blue.withOpacity(0.18)),
+                  Divider(color: _blue.withValues(alpha: 0.18)),
                   const SizedBox(height: 16),
                   Expanded(
                     child: ListView.builder(
@@ -444,12 +444,12 @@ class _ExamStationCard extends StatelessWidget {
         color: LuxTheme.panel,
         borderRadius: BorderRadius.circular(20),
         border: Border.all(
-          color: isCurrent ? _blue : _blue.withOpacity(0.36),
+          color: isCurrent ? _blue : _blue.withValues(alpha: 0.36),
         ),
         boxShadow: isCurrent
             ? [
                 BoxShadow(
-                  color: _blue.withOpacity(0.16),
+                  color: _blue.withValues(alpha: 0.16),
                   blurRadius: 18,
                   spreadRadius: 1,
                   offset: const Offset(0, 8),
@@ -457,7 +457,7 @@ class _ExamStationCard extends StatelessWidget {
               ]
             : [
                 BoxShadow(
-                  color: _blue.withOpacity(0.08),
+                  color: _blue.withValues(alpha: 0.08),
                   blurRadius: 12,
                   spreadRadius: 0.5,
                   offset: const Offset(0, 6),
@@ -474,7 +474,7 @@ class _ExamStationCard extends StatelessWidget {
               border: Border.all(color: _blue),
               boxShadow: [
                 BoxShadow(
-                  color: _blue.withOpacity(0.20),
+                  color: _blue.withValues(alpha: 0.20),
                   blurRadius: 12,
                   spreadRadius: 1,
                 ),
@@ -500,7 +500,7 @@ class _ExamStationCard extends StatelessWidget {
                 Text(
                   subtitle,
                   style: TextStyle(
-                    color: Colors.white.withOpacity(0.64),
+                    color: Colors.white.withValues(alpha: 0.64),
                     fontSize: 12.5,
                   ),
                 ),

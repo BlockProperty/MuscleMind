@@ -67,7 +67,7 @@ class OsceResultScreen extends StatelessWidget {
               ),
 
               const SizedBox(height: 22),
-              Divider(color: _blue.withOpacity(0.18)),
+              Divider(color: _blue.withValues(alpha: 0.18)),
               const SizedBox(height: 18),
 
               _DomainBreakdownCard(domains: result.domains),

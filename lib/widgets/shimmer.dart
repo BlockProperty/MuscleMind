@@ -81,9 +81,9 @@ class _ShimmerState extends State<Shimmer> with SingleTickerProviderStateMixin {
                 end: Alignment(1.0 + dx, 0.0),
                 colors: [
                   Colors.transparent,
-                  LuxTheme.gold.withOpacity(0.08),
-                  LuxTheme.gold.withOpacity(0.24),
-                  LuxTheme.gold.withOpacity(0.08),
+                  LuxTheme.gold.withValues(alpha: 0.08),
+                  LuxTheme.gold.withValues(alpha: 0.24),
+                  LuxTheme.gold.withValues(alpha: 0.08),
                   Colors.transparent,
                 ],
                 stops: const [0.0, 0.35, 0.5, 0.65, 1.0],

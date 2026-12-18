@@ -80,7 +80,7 @@ class StationLessonsScreen extends StatelessWidget {
                 decoration: BoxDecoration(
                   color: LuxTheme.panel,
                   borderRadius: BorderRadius.circular(20),
-                  border: Border.all(color: _blue.withOpacity(0.30)),
+                  border: Border.all(color: _blue.withValues(alpha: 0.30)),
                 ),
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
@@ -98,7 +98,7 @@ class StationLessonsScreen extends StatelessWidget {
                     Text(
                       'Select a lesson to begin OSCE simulation.',
                       style: TextStyle(
-                        color: Colors.white.withOpacity(0.72),
+                        color: Colors.white.withValues(alpha: 0.72),
                       ),
                     ),
                   ],
@@ -192,8 +192,8 @@ class _LessonCard extends StatelessWidget {
               borderRadius: BorderRadius.circular(18),
               border: Border.all(
                 color: isUnlocked
-                    ? _blue.withOpacity(0.45)
-                    : Colors.white.withOpacity(0.18),
+                    ? _blue.withValues(alpha: 0.45)
+                    : Colors.white.withValues(alpha: 0.18),
               ),
             ),
             child: Row(
@@ -223,8 +223,8 @@ class _LessonCard extends StatelessWidget {
                   ),
                   decoration: BoxDecoration(
                     color: isFree
-                        ? _blue.withOpacity(0.12)
-                        : Colors.orange.withOpacity(0.12),
+                        ? _blue.withValues(alpha: 0.12)
+                        : Colors.orange.withValues(alpha: 0.12),
                     borderRadius: BorderRadius.circular(999),
                   ),
                   child: Text(

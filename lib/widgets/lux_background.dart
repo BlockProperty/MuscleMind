@@ -31,7 +31,7 @@ class LuxBackground extends StatelessWidget {
               decoration: BoxDecoration(
                 gradient: RadialGradient(
                   colors: [
-                    LuxTheme.gold.withOpacity(0.06),
+                    LuxTheme.gold.withValues(alpha: 0.06),
                     Colors.transparent,
                     Colors.transparent,
                   ],
@@ -88,7 +88,7 @@ class _DotTexturePainter extends CustomPainter {
 
   @override
   void paint(Canvas canvas, Size size) {
-    final paint = Paint()..color = Colors.white.withOpacity(0.03);
+    final paint = Paint()..color = Colors.white.withValues(alpha: 0.03);
 
     for (final dot in _dots) {
       final dx = dot.x * size.width;
