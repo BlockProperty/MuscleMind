@@ -69,9 +69,11 @@ class _SettingsScreenState extends State<SettingsScreen> {
   }
 
   Future<void> _shareApp() async {
-    await Share.share(
-      'Check out MuscleMind on Google Play:\n$_playStoreUrl',
-      subject: 'MuscleMind App',
+    await SharePlus.instance.share(
+      ShareParams(
+        text: 'Check out MuscleMind on Google Play:\n$_playStoreUrl',
+        subject: 'MuscleMind App',
+      ),
     );
   }
 

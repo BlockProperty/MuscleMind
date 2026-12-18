@@ -367,7 +367,7 @@ class _PhysicalDoor extends StatelessWidget {
   Widget build(BuildContext context) {
     return AnimatedBuilder(
       animation: progress,
-      builder: (_, __) {
+      builder: (_, _) {
         final t = progress.value;
         final angle = -t * (math.pi / 2.15);
         return Stack(

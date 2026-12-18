@@ -34,6 +34,7 @@ class _ExamScreenState extends State<ExamScreen> {
   Timer? _timer;
   Timer? _autosaveTimer;
   bool _isFinishing = false;
+  bool _exitPromptOpen = false;
   List<int?> selected = const [];
 
   String get _attemptKey => 'mcq::${widget.category}::${widget.lesson}';
@@ -307,11 +308,26 @@ class _ExamScreenState extends State<ExamScreen> {
     final answeredCount = selected.where((e) => e != null).length;
     final progress = (currentIndex + 1) / questions.length;
 
-    return WillPopScope(
-      onWillPop: () async {
-        final ok = await _confirmExit();
-        if (ok) await _saveAttempt();
-        return ok;
+    return PopScope<Object?>(
+      canPop: false,
+      onPopInvokedWithResult: (didPop, result) async {
+        if (didPop || _exitPromptOpen || _isFinishing) {
+          return;
+        }
+        _exitPromptOpen = true;
+        try {
+          final ok = await _confirmExit();
+          if (!ok || !mounted || _isFinishing) {
+            return;
+          }
+          await _saveAttempt();
+          if (!mounted || _isFinishing || ModalRoute.of(context)?.isCurrent != true) {
+            return;
+          }
+          Navigator.of(context).pop(result);
+        } finally {
+          _exitPromptOpen = false;
+        }
       },
       child: Scaffold(
         backgroundColor: LuxTheme.black,

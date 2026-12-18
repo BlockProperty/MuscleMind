@@ -7,33 +7,33 @@ import 'lesson_screen.dart';
 class CategoryScreen extends StatelessWidget {
   const CategoryScreen({super.key});
 
-  static const List<_CategoryItem> categories = [
-    _CategoryItem(
+  static const List<CategoryItem> categories = [
+    CategoryItem(
       title: 'Standards of Practice',
       subtitle: 'Ethics, professionalism, consent and documentation',
       icon: Icons.verified_user_outlined,
     ),
-    _CategoryItem(
+    CategoryItem(
       title: 'Myology',
       subtitle: 'Origins, insertions, actions and innervations',
       icon: Icons.accessibility_new_outlined,
     ),
-    _CategoryItem(
+    CategoryItem(
       title: 'Massage Techniques and Treatments',
       subtitle: 'Applications, methods, indications and treatment planning',
       icon: Icons.pan_tool_alt_outlined,
     ),
-    _CategoryItem(
+    CategoryItem(
       title: 'Assessments and Conditions',
       subtitle: 'Orthopedic testing, clinical reasoning and presentations',
       icon: Icons.fact_check_outlined,
     ),
-    _CategoryItem(
+    CategoryItem(
       title: 'Remedial Exercise',
       subtitle: 'Stretching, strengthening and corrective exercise principles',
       icon: Icons.fitness_center_outlined,
     ),
-    _CategoryItem(
+    CategoryItem(
       title: 'Comprehensive Review',
       subtitle: 'Mixed review across the major exam domains',
       icon: Icons.auto_awesome_outlined,
@@ -158,7 +158,7 @@ class _PracticeHeader extends StatelessWidget {
 }
 
 class _CategoryCard extends StatelessWidget {
-  final _CategoryItem category;
+  final CategoryItem category;
   final int number;
 
   const _CategoryCard({required this.category, required this.number});
@@ -250,12 +250,12 @@ class _CategoryCard extends StatelessWidget {
   }
 }
 
-class _CategoryItem {
+class CategoryItem {
   final String title;
   final String subtitle;
   final IconData icon;
 
-  const _CategoryItem({
+  const CategoryItem({
     required this.title,
     required this.subtitle,
     required this.icon,
