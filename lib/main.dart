@@ -61,19 +61,13 @@ Future<void> main() async {
       try {
         await BillingService().init();
       } catch (e, stack) {
-        await SubscriptionGuard.deactivatePremium();
-
         debugPrint('Billing init failed: $e');
         debugPrintStack(stackTrace: stack);
       }
 
       runApp(const MuscleMindApp());
     },
-    (Object error, StackTrace stack) async {
-      try {
-        await SubscriptionGuard.deactivatePremium();
-      } catch (_) {}
-
+    (Object error, StackTrace stack) {
       debugPrint('UNCAUGHT APP ERROR: $error');
       debugPrintStack(stackTrace: stack);
     },

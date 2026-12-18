@@ -8,6 +8,7 @@ import 'package:url_launcher/url_launcher.dart';
 import '../core/billing_service.dart';
 import '../theme/lux_theme.dart';
 import '../widgets/lux_background.dart';
+import 'paywall_screen.dart';
 
 class SettingsScreen extends StatefulWidget {
   const SettingsScreen({super.key});
@@ -97,16 +98,27 @@ class _SettingsScreenState extends State<SettingsScreen> {
 
   Future<void> _restorePurchase() async {
     try {
-      await BillingService().restorePurchases();
+      final billing = BillingService();
+      await billing.restorePurchases();
 
       if (!mounted) return;
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('Purchase restored if available')),
+        SnackBar(
+          content: Text(
+            billing.ownsLifetime
+                ? 'Lifetime Premium restored.'
+                : billing.hasActiveSubscription
+                    ? 'Premium subscription restored.'
+                    : billing.purchasePending
+                        ? 'Payment is pending in Google Play.'
+                        : 'No active Premium purchase found.',
+          ),
+        ),
       );
-    } catch (e) {
+    } catch (_) {
       if (!mounted) return;
       ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text('Error: $e')),
+        const SnackBar(content: Text('Could not verify purchases. Check Google Play and try again.')),
       );
     }
   }
@@ -221,6 +233,25 @@ propertyblocks.g@gmail.com
 
 We welcome bug reports, feature suggestions, and subscription inquiries.
 ''',
+                      ),
+                    ),
+                    const SizedBox(height: 12),
+                    const _SectionTitle('Premium'),
+                    _SettingsCard(
+                      title: 'Premium Plans',
+                      icon: Icons.workspace_premium_outlined,
+                      onTap: () => Navigator.of(context).push(
+                        MaterialPageRoute(
+                          builder: (_) => const PaywallScreen(),
+                        ),
+                      ),
+                    ),
+                    const SizedBox(height: 12),
+                    _SettingsCard(
+                      title: 'Manage Subscriptions',
+                      icon: Icons.manage_accounts_outlined,
+                      onTap: () => _openExternalLink(
+                        'https://play.google.com/store/account/subscriptions',
                       ),
                     ),
                     const SizedBox(height: 12),
@@ -415,3 +446,4 @@ class _InfoPage extends StatelessWidget {
     );
   }
 }
+

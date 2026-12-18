@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 import '../core/billing_service.dart';
-import '../core/subscription_guard.dart';
 import '../theme/lux_theme.dart';
 import '../widgets/lux_background.dart';
 
@@ -13,12 +12,7 @@ class PaywallScreen extends StatefulWidget {
   State<PaywallScreen> createState() => _PaywallScreenState();
 }
 
-enum PremiumPlan {
-  monthly,
-  threeMonths,
-  sixMonths,
-  yearly,
-}
+enum PremiumPlan { monthly, threeMonths, lifetime }
 
 class _PaywallScreenState extends State<PaywallScreen> {
   static const Color _blue = Color(0xFF39C2FF);
@@ -28,16 +22,43 @@ class _PaywallScreenState extends State<PaywallScreen> {
   static const String _termsUrl =
       'https://sites.google.com/view/musclemind-app/terms-of-use';
 
+  static const String _manageSubscriptionsUrl =
+      'https://play.google.com/store/account/subscriptions';
+
   bool _loading = false;
   bool _initializing = true;
-  PremiumPlan _selectedPlan = PremiumPlan.yearly;
+  PremiumPlan _selectedPlan = PremiumPlan.monthly;
 
   BillingService get _billing => BillingService();
 
   @override
   void initState() {
     super.initState();
+    _billing.addListener(_billingChanged);
     _initBilling();
+  }
+
+  @override
+  void dispose() {
+    _billing.removeListener(_billingChanged);
+    super.dispose();
+  }
+
+  void _billingChanged() {
+    if (!mounted) return;
+    setState(() {
+      if (_billing.ownsLifetime) {
+        _selectedPlan = PremiumPlan.lifetime;
+      } else if (!_loading && !_billing.purchasePending &&
+          !_canChoose(_selectedPlan)) {
+        for (final plan in PremiumPlan.values) {
+          if (_canChoose(plan)) {
+            _selectedPlan = plan;
+            break;
+          }
+        }
+      }
+    });
   }
 
   Future<void> _initBilling() async {
@@ -45,169 +66,160 @@ class _PaywallScreenState extends State<PaywallScreen> {
       await _billing.init();
       await _billing.refreshProducts();
       await _billing.refreshSubscriptionStatus();
-    } catch (e) {
-      debugPrint('Paywall init error: $e');
+    } catch (error) {
+      debugPrint('Paywall init error: $error');
     } finally {
       if (mounted) {
         setState(() => _initializing = false);
+        _billingChanged();
       }
     }
   }
 
-  bool get _hasPlans => _billing.hasPlans;
+  bool get _busy =>
+      _loading || _initializing || _billing.purchasePending;
 
   String _basePlanIdForPlan(PremiumPlan plan) {
-    switch (plan) {
-      case PremiumPlan.monthly:
-        return BillingService.monthlyBasePlanId;
-      case PremiumPlan.threeMonths:
-        return BillingService.threeMonthsBasePlanId;
-      case PremiumPlan.sixMonths:
-        return BillingService.sixMonthsBasePlanId;
-      case PremiumPlan.yearly:
-        return BillingService.yearlyBasePlanId;
-    }
+    return switch (plan) {
+      PremiumPlan.monthly => BillingService.monthlyBasePlanId,
+      PremiumPlan.threeMonths => BillingService.threeMonthsBasePlanId,
+      PremiumPlan.lifetime => throw ArgumentError('Lifetime is not a subscription.'),
+    };
   }
 
-  BillingPlan? _billingPlanFor(PremiumPlan plan) {
-    return _billing.getPlanByBasePlanId(_basePlanIdForPlan(plan));
+  String? _storePrice(PremiumPlan plan) {
+    if (plan == PremiumPlan.lifetime) {
+      return _billing.lifetimeProduct?.price;
+    }
+    return _billing.getPlanByBasePlanId(_basePlanIdForPlan(plan))?.price;
   }
 
-  String _fallbackPriceForPlan(PremiumPlan plan) {
-    switch (plan) {
-      case PremiumPlan.monthly:
-        return '\$9.99';
-      case PremiumPlan.threeMonths:
-        return '\$27.99';
-      case PremiumPlan.sixMonths:
-        return '\$49.99';
-      case PremiumPlan.yearly:
-        return '\$79.99';
-    }
+  bool _canChoose(PremiumPlan plan) {
+    if (_storePrice(plan) == null) return false;
+    return plan == PremiumPlan.lifetime
+        ? !_billing.ownsLifetime
+        : !_billing.hasOwnedPremium;
   }
 
   String _priceForPlan(PremiumPlan plan) {
-    final BillingPlan? billingPlan = _billingPlanFor(plan);
-
-    if (billingPlan != null && billingPlan.price.trim().isNotEmpty) {
-      return billingPlan.price;
-    }
-
-    return _fallbackPriceForPlan(plan);
+    if (plan == PremiumPlan.lifetime && _billing.ownsLifetime) return 'Owned';
+    return _storePrice(plan) ?? (_initializing ? 'Loading…' : 'Unavailable');
   }
 
   String _periodForPlan(PremiumPlan plan) {
-    switch (plan) {
-      case PremiumPlan.monthly:
-        return '/ month';
-      case PremiumPlan.threeMonths:
-        return '/ 3 months';
-      case PremiumPlan.sixMonths:
-        return '/ 6 months';
-      case PremiumPlan.yearly:
-        return '/ year';
-    }
+    return switch (plan) {
+      PremiumPlan.monthly => '/ month',
+      PremiumPlan.threeMonths => '/ 3 months',
+      PremiumPlan.lifetime => 'one-time',
+    };
   }
 
   String _subtitleForPlan(PremiumPlan plan) {
-    switch (plan) {
-      case PremiumPlan.monthly:
-        return 'Flexible access for focused study';
-      case PremiumPlan.threeMonths:
-        return 'Great for one exam cycle';
-      case PremiumPlan.sixMonths:
-        return 'Extended prep and repetition';
-      case PremiumPlan.yearly:
-        return 'Best for long-term mastery';
-    }
+    return switch (plan) {
+      PremiumPlan.monthly => 'Flexible access for focused study',
+      PremiumPlan.threeMonths => 'Great for one exam cycle',
+      PremiumPlan.lifetime => 'Pay once. No recurring lifetime payment.',
+    };
   }
 
-  String get _selectedPlanLabel {
-    switch (_selectedPlan) {
-      case PremiumPlan.monthly:
-        return 'Monthly';
-      case PremiumPlan.threeMonths:
-        return '3 Months';
-      case PremiumPlan.sixMonths:
-        return '6 Months';
-      case PremiumPlan.yearly:
-        return '1 Year';
+  String get _purchaseLabel {
+    if (_billing.purchasePending) return 'Payment in progress';
+    if (_billing.ownsLifetime) return 'Lifetime Premium owned';
+    if (!_canChoose(_selectedPlan)) {
+      return _billing.hasActiveSubscription ? 'Premium subscription active' : 'Plan unavailable';
     }
+    return switch (_selectedPlan) {
+      PremiumPlan.monthly => 'Subscribe monthly',
+      PremiumPlan.threeMonths => 'Subscribe for 3 months',
+      PremiumPlan.lifetime => 'Unlock Lifetime Access',
+    };
   }
 
-  Future<void> _handleSubscribe() async {
-    if (!_hasPlans) {
-      if (!mounted) return;
+  void _showMessage(String message) {
+    if (!mounted) return;
+    ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(content: Text(message)),
+    );
+  }
 
-      ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(
-          content: Text(
-            'Subscription plans are not available yet. Make sure all base plans are active in Play Console and install from the Play testing or production link.',
-          ),
-        ),
-      );
-      return;
-    }
-
-    final String basePlanId = _basePlanIdForPlan(_selectedPlan);
-
+  Future<void> _handlePurchase() async {
+    if (_busy || !_canChoose(_selectedPlan)) return;
+    final plan = _selectedPlan;
     setState(() => _loading = true);
-
     try {
-      await _billing.buySubscriptionByBasePlanId(basePlanId);
-
+      await _billing.refreshSubscriptionStatus();
       if (!mounted) return;
-
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(
-          content: Text('Starting $_selectedPlanLabel plan...'),
-        ),
-      );
-    } catch (e) {
-      if (!mounted) return;
-
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text('Subscription error: $e')),
-      );
+      if (plan == PremiumPlan.lifetime) {
+        bool allowExistingSubscription = false;
+        if (_billing.ownsLifetime) {
+          _showMessage('You already own Lifetime Premium.');
+          return;
+        }
+        if (_billing.hasActiveSubscription) {
+          allowExistingSubscription = await showDialog<bool>(
+                context: context,
+                builder: (dialogContext) => AlertDialog(
+                  title: const Text('Already subscribed?'),
+                  content: const Text(
+                    'Lifetime access is a separate one-time purchase. '
+                    'It does not cancel your current subscription or refund '
+                    'previous payments. Your subscription will continue to '
+                    'renew unless you cancel it in Google Play. '
+                    'You can manage it from Settings.',
+                  ),
+                  actions: [
+                    TextButton(
+                      onPressed: () => Navigator.pop(dialogContext, false),
+                      child: const Text('Go back'),
+                    ),
+                    TextButton(
+                      onPressed: () => Navigator.pop(dialogContext, true),
+                      child: const Text('Continue to purchase'),
+                    ),
+                  ],
+                ),
+              ) ??
+              false;
+          if (!allowExistingSubscription || !mounted) return;
+        }
+        await _billing.buyLifetime(
+          allowExistingSubscription: allowExistingSubscription,
+        );
+      } else {
+        await _billing.buySubscriptionByBasePlanId(_basePlanIdForPlan(plan));
+      }
+    } catch (error) {
+      if (mounted) {
+        _showMessage(error is StateError ? error.message.toString() :
+            'Could not start the purchase. Please try again.');
+      }
     } finally {
       if (mounted) {
         setState(() => _loading = false);
+        _billingChanged();
       }
     }
   }
 
   Future<void> _handleRestore() async {
+    if (_loading || _initializing) return;
     setState(() => _loading = true);
-
     try {
-      await _billing.refreshSubscriptionStatus();
-
+      await _billing.restorePurchases();
       if (!mounted) return;
-
-      final bool active = SubscriptionGuard.hasPremiumAccess;
-
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(
-          content: Text(
-            active
-                ? 'Premium access restored.'
-                : 'No active subscription found.',
-          ),
-        ),
-      );
-
-      if (active) {
-        Navigator.of(context).maybePop();
-      }
-    } catch (e) {
-      if (!mounted) return;
-
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text('Restore error: $e')),
-      );
+      _showMessage(_billing.ownsLifetime
+          ? 'Lifetime Premium restored.'
+          : _billing.hasActiveSubscription
+              ? 'Premium subscription restored.'
+              : _billing.purchasePending
+                  ? 'Payment is pending in Google Play.'
+                  : 'No active Premium purchase found.');
+    } catch (_) {
+      _showMessage('Could not verify purchases. Check Google Play and try again.');
     } finally {
       if (mounted) {
         setState(() => _loading = false);
+        _billingChanged();
       }
     }
   }
@@ -326,6 +338,18 @@ class _PaywallScreenState extends State<PaywallScreen> {
               _featureCard('Advanced review and feedback'),
 
               const SizedBox(height: 20),
+              if (_billing.hasOwnedPremium) ...[
+                _featureCard(_billing.ownsLifetime
+                    ? 'Lifetime Premium is active'
+                    : 'Your Premium subscription is active'),
+                if (_billing.hasActiveSubscription)
+                  const Text(
+                    'Your existing subscription remains active. Lifetime '
+                    'access does not automatically cancel recurring payments.',
+                    style: TextStyle(color: Colors.white70),
+                  ),
+                const SizedBox(height: 12),
+              ],
               Text(
                 'Choose your plan',
                 style: TextStyle(
@@ -349,17 +373,10 @@ class _PaywallScreenState extends State<PaywallScreen> {
                 period: _periodForPlan(PremiumPlan.threeMonths),
               ),
               _planCard(
-                plan: PremiumPlan.sixMonths,
-                title: '6 Months',
-                price: _priceForPlan(PremiumPlan.sixMonths),
-                period: _periodForPlan(PremiumPlan.sixMonths),
-              ),
-              _planCard(
-                plan: PremiumPlan.yearly,
-                title: '1 Year',
-                price: _priceForPlan(PremiumPlan.yearly),
-                period: _periodForPlan(PremiumPlan.yearly),
-                badge: 'BEST VALUE',
+                plan: PremiumPlan.lifetime,
+                title: 'Lifetime Access',
+                price: _priceForPlan(PremiumPlan.lifetime),
+                period: _periodForPlan(PremiumPlan.lifetime),
               ),
 
               const SizedBox(height: 20),
@@ -380,7 +397,9 @@ class _PaywallScreenState extends State<PaywallScreen> {
                       ),
 
                     Text(
-                      '${_priceForPlan(_selectedPlan)} ${_periodForPlan(_selectedPlan)}',
+                      _billing.ownsLifetime
+                          ? 'Lifetime Premium active'
+                          : '${_priceForPlan(_selectedPlan)} ${_periodForPlan(_selectedPlan)}',
                       style: const TextStyle(
                         color: _blue,
                         fontSize: 28,
@@ -403,9 +422,9 @@ class _PaywallScreenState extends State<PaywallScreen> {
                     SizedBox(
                       width: double.infinity,
                       child: ElevatedButton(
-                        onPressed: (_loading || _initializing)
+                        onPressed: (_busy || !_canChoose(_selectedPlan))
                             ? null
-                            : _handleSubscribe,
+                            : _handlePurchase,
                         child: _loading
                             ? const SizedBox(
                                 height: 20,
@@ -414,11 +433,7 @@ class _PaywallScreenState extends State<PaywallScreen> {
                                   strokeWidth: 2,
                                 ),
                               )
-                            : Text(
-                                _hasPlans
-                                    ? 'Start $_selectedPlanLabel Plan'
-                                    : 'Premium Unavailable',
-                              ),
+                            : Text(_purchaseLabel),
                       ),
                     ),
 
@@ -430,18 +445,33 @@ class _PaywallScreenState extends State<PaywallScreen> {
                       child: const Text('Restore Purchase'),
                     ),
 
-                    if (!_hasPlans) ...[
+                    TextButton(
+                      onPressed: _loading
+                          ? null
+                          : () => _openExternalLink(_manageSubscriptionsUrl),
+                      child: const Text('Manage subscriptions'),
+                    ),
+                    if (_billing.lastPurchaseMessage != null) ...[
                       const SizedBox(height: 8),
                       Text(
-                        'Tip: billing plans usually load only when the subscription and all base plans are active in Play Console and the app is installed from your Play testing or production link.',
+                        _billing.lastPurchaseMessage!,
                         textAlign: TextAlign.center,
-                        style: TextStyle(
-                          color: Colors.white.withValues(alpha: 0.58),
-                          fontSize: 12,
-                          height: 1.4,
-                        ),
+                        style: const TextStyle(color: Colors.white70),
                       ),
                     ],
+                    if (!_initializing && !_billing.ownershipVerified)
+                      const Text(
+                        'Purchases could not be verified. Check Google Play '
+                        'and use Restore Purchase to try again.',
+                        textAlign: TextAlign.center,
+                        style: TextStyle(color: Colors.white70),
+                      ),
+                    if (!_initializing && !_billing.hasPlans)
+                      const Text(
+                        'No payment plans are available from Google Play yet.',
+                        textAlign: TextAlign.center,
+                        style: TextStyle(color: Colors.white70),
+                      ),
                   ],
                 ),
               ),
@@ -449,7 +479,7 @@ class _PaywallScreenState extends State<PaywallScreen> {
               const SizedBox(height: 14),
 
               Text(
-                'Subscriptions renew automatically unless cancelled before the end of the billing period.',
+                'Monthly and 3-month subscriptions renew automatically unless cancelled. Lifetime access is a separate one-time payment.',
                 textAlign: TextAlign.center,
                 style: TextStyle(
                   color: Colors.white.withValues(alpha: 0.58),
@@ -523,15 +553,15 @@ class _PaywallScreenState extends State<PaywallScreen> {
     required String title,
     required String price,
     required String period,
-    String? badge,
   }) {
-    final bool selected = _selectedPlan == plan;
+    final bool enabled = _canChoose(plan);
+    final bool selected = enabled && _selectedPlan == plan;
 
     return Padding(
       padding: const EdgeInsets.only(bottom: 12),
       child: InkWell(
         borderRadius: BorderRadius.circular(18),
-        onTap: _loading ? null : () => setState(() => _selectedPlan = plan),
+        onTap: _busy || !enabled ? null : () => setState(() => _selectedPlan = plan),
         child: AnimatedContainer(
           duration: const Duration(milliseconds: 180),
           padding: const EdgeInsets.all(16),
@@ -556,7 +586,7 @@ class _PaywallScreenState extends State<PaywallScreen> {
             children: [
               Icon(
                 selected ? Icons.radio_button_checked : Icons.radio_button_off,
-                color: _blue,
+                color: enabled ? _blue : Colors.white38,
               ),
               const SizedBox(width: 12),
 
@@ -564,44 +594,13 @@ class _PaywallScreenState extends State<PaywallScreen> {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Row(
-                      children: [
-                        Flexible(
-                          child: Text(
-                            title,
-                            style: const TextStyle(
-                              color: Colors.white,
-                              fontSize: 16,
-                              fontWeight: FontWeight.w800,
-                            ),
-                          ),
-                        ),
-                        if (badge != null) ...[
-                          const SizedBox(width: 8),
-                          Container(
-                            padding: const EdgeInsets.symmetric(
-                              horizontal: 8,
-                              vertical: 4,
-                            ),
-                            decoration: BoxDecoration(
-                              color: _blue.withValues(alpha: 0.14),
-                              borderRadius: BorderRadius.circular(999),
-                              border: Border.all(
-                                color: _blue.withValues(alpha: 0.35),
-                              ),
-                            ),
-                            child: Text(
-                              badge,
-                              style: const TextStyle(
-                                color: _blue,
-                                fontSize: 10,
-                                fontWeight: FontWeight.w900,
-                                letterSpacing: 0.8,
-                              ),
-                            ),
-                          ),
-                        ],
-                      ],
+                    Text(
+                      title,
+                      style: const TextStyle(
+                        color: Colors.white,
+                        fontSize: 16,
+                        fontWeight: FontWeight.w800,
+                      ),
                     ),
                     const SizedBox(height: 6),
                     Text(
