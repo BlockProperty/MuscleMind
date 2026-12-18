@@ -317,11 +317,11 @@ class _ExamScreenState extends State<ExamScreen> {
         _exitPromptOpen = true;
         try {
           final ok = await _confirmExit();
-          if (!ok || !mounted || _isFinishing) {
+          if (!ok || !context.mounted || _isFinishing) {
             return;
           }
           await _saveAttempt();
-          if (!mounted || _isFinishing || ModalRoute.of(context)?.isCurrent != true) {
+          if (!context.mounted || _isFinishing || ModalRoute.of(context)?.isCurrent != true) {
             return;
           }
           Navigator.of(context).pop(result);
